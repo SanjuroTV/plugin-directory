@@ -2,6 +2,7 @@ name: Check
 
 on:
   push:
+    branches: [master]
   pull_request:
 
 permissions:
@@ -11,15 +12,37 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+        with:
+          path: directory
+          fetch-depth: 2
+      - uses: actions/checkout@v7
+        with:
+          repository: SanjuroTV/Sanjuro
+          path: server
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: The rules are the same as Sanjuro's
+        run: |
+          for file in rules/{commit-messages,no-private-links,no-real-hosts,no-named-products-in-plans}.mdc skills/commit-messages/SKILL.md; do
+            cmp "directory/.cursor/$file" "server/.cursor/$file"
+          done
       - name: Run the tests
         run: python -m unittest discover tests
-      - name: Check each plugin and its latest release
-        run: python directory.py check --releases
+        working-directory: directory
+      - name: Check each plugin's file
+        run: python directory.py check
+        working-directory: directory
+      # Only those the pull request touches: another plugin's trouble isn't this one's.
+      - name: Look at the releases of the plugins that changed
+        if: github.event_name == 'pull_request'
+        working-directory: directory
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Build the list
-        run: python directory.py build
+        run: |
+          names=$(git diff --name-only --diff-filter=d HEAD^1 HEAD -- 'plugins/*.json' | xargs -r -n1 basename -s .json)
+          if [ -n "$names" ]; then
+            pip install -q ../server
+            python directory.py check --releases $names
+          fi

@@ -1,0 +1,78 @@
+name: Publish
+
+# Builds the list and publishes it with GitHub Pages: when the plugins here change, and every hour for their new releases.
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One at a time, so an older list never replaces a newer one.
+concurrency:
+  group: publish
+
+env:
+  LIST: https://sanjurotv.github.io/plugin-directory/v1/index.json
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.build.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: directory
+      - uses: actions/checkout@v7
+        with:
+          repository: SanjuroTV/Sanjuro
+          path: server
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # Its `flask plugins check` reads new releases, without running them.
+      - name: Install Sanjuro
+        run: pip install -q -e ./server
+      - name: Build the list
+        id: build
+        run: python directory.py build --previous "$LIST"
+        working-directory: directory
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Read it as a server does
+        run: flask --app sanjuro plugins check-directory directory/dist/v1/index.json
+        env:
+          SANJURO_SECRET_KEY: not-a-server
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.build.outputs.changed == 'true'
+        with:
+          path: directory/dist
+
+  publish:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
+  # GitHub turns off a schedule after 60 days without a commit. Turning it on again starts those over.
+  keep-going:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/publish.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
