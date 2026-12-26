@@ -1,0 +1,9 @@
+{
+  "name": "sample",
+  "label": "Sample",
+  "description": "Does next to nothing: a table, a settings page and a file, for trying plugins out.",
+  "source": {"type": "github", "repo": "SanjuroTV/plugin-sample"},
+  "api": [1],
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/SanjuroTV/plugin-sample"
+}
