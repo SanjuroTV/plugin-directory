@@ -1,0 +1,9 @@
+{
+  "name": "skips",
+  "label": "Intros & credits",
+  "description": "Finds where each episode's opening titles and end credits are, so players can skip them.",
+  "source": {"type": "github", "repo": "SanjuroTV/plugin-skips"},
+  "api": [1],
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/SanjuroTV/plugin-skips"
+}
