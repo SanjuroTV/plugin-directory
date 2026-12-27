@@ -1,0 +1,9 @@
+{
+  "name": "previews",
+  "label": "Seek previews",
+  "description": "Shows a small frame above the time when someone points at the player's bar or drags it.",
+  "source": {"type": "github", "repo": "SanjuroTV/plugin-previews"},
+  "api": [1],
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/SanjuroTV/plugin-previews"
+}
