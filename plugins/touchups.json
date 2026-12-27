@@ -1,0 +1,9 @@
+{
+  "name": "touchups",
+  "label": "Touch-ups",
+  "description": "Corrects mistakes in a file’s header as Sanjuro sends it, without changing the file: a picture shown at the wrong shape, for a start.",
+  "source": {"type": "github", "repo": "SanjuroTV/plugin-touchups"},
+  "api": [1],
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/SanjuroTV/plugin-touchups"
+}
