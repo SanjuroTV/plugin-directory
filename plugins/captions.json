@@ -1,0 +1,9 @@
+{
+  "name": "captions",
+  "label": "Captions",
+  "description": "Makes captions on this server for videos that have none in their spoken language.",
+  "source": {"type": "github", "repo": "SanjuroTV/plugin-captions"},
+  "api": [1],
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/SanjuroTV/plugin-captions"
+}
