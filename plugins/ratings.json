@@ -1,0 +1,9 @@
+{
+  "name": "ratings",
+  "label": "Ratings & recommendations",
+  "description": "Not for me, Like and Love on every title, with For you and Because you liked rows on Home, More like this under each title, and each person's own picks first in the Movies and Series carousels.",
+  "source": {"type": "github", "repo": "SanjuroTV/plugin-ratings"},
+  "api": [1],
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/SanjuroTV/plugin-ratings"
+}

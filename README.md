@@ -3,8 +3,8 @@
 The list of plugins that Sanjuro servers offer to install. It holds where each plugin is published, not its
 code: a plugin lives in its author's own GitHub repository.
 
-**Status: being built.** Servers can read the list (`flask plugins browse`), but not install from it yet, and we aren't taking
-plugins yet.
+**Status: being built.** Servers install and update plugins from the list, in **Library → Plugins → Browse**. We aren't taking
+other people's plugins yet.
 
 ## Adding your plugin
 
