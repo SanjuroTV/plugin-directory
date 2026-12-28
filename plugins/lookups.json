@@ -1,0 +1,9 @@
+{
+  "name": "lookups",
+  "label": "Lookups",
+  "description": "Fills in what movies, series and episodes are, from OMDb and TVmaze: the year, description, genres, cast, poster and more, only where they're empty. By hand, or by itself for new videos.",
+  "source": {"type": "github", "repo": "SanjuroTV/plugin-lookups"},
+  "api": [1],
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/SanjuroTV/plugin-lookups"
+}
