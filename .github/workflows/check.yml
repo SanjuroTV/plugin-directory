@@ -22,7 +22,7 @@ jobs:
           path: server
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - name: The rules are the same as Sanjuro's
         run: |
           for file in rules/{commit-messages,no-private-links,no-real-hosts,no-named-products-in-plans}.mdc skills/commit-messages/SKILL.md; do
