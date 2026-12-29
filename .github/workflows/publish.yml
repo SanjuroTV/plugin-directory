@@ -33,7 +33,7 @@ jobs:
           path: server
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       # Its `flask plugins check` reads new releases, without running them.
       - name: Install Sanjuro
         run: pip install -q -e ./server
